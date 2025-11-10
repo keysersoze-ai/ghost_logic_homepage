@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>/GHOST_LOGIC/ — Assume Breach. Capture Truth.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #121212;
+            --accent-cyan: #00ffff;
+            --accent-green: #00ff41;
+            --text-primary: #e0e0e0;
+            --text-secondary: #888888;
+            --glow-cyan: 0 0 10px rgba(0, 255, 255, 0.5);
+            --glow-green: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated grid background */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Scanline effect */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 255, 255, 0.02) 51%
+            );
+            background-size: 100% 4px;
+            z-index: 1;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header */
+        header {
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            color: var(--accent-cyan);
+            text-shadow: var(--glow-cyan);
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 30px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--accent-cyan);
+            text-shadow: var(--glow-cyan);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            color: var(--accent-cyan);
+            text-shadow: var(--glow-cyan);
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            animation: glitchText 5s infinite;
+        }
+
+        @keyframes glitchText {
+            0%, 90%, 100% { opacity: 1; }
+            92% { opacity: 0.8; transform: translate(2px, 1px); }
+            94% { opacity: 1; transform: translate(-1px, -2px); }
+            96% { opacity: 0.9; transform: translate(1px, 1px); }
+        }
+
+        .hero .tagline {
+            font-size: 24px;
+            color: var(--text-primary);
+            max-width: 800px;
+            margin-bottom: 50px;
+            line-height: 1.8;
+        }
+
+        .hero .tagline span {
+            color: var(--accent-green);
+            text-shadow: var(--glow-green);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: 2px solid var(--accent-cyan);
+            background: transparent;
+            color: var(--accent-cyan);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-cyan);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover:before {
+            left: 0;
+        }
+
+        .btn:hover {
+            color: var(--primary-bg);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .btn-secondary {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .btn-secondary:before {
+            background: var(--accent-green);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: var(--glow-green);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        h2 {
+            font-size: 48px;
+            color: var(--accent-cyan);
+            margin-bottom: 30px;
+            text-shadow: var(--glow-cyan);
+            letter-spacing: 2px;
+        }
+
+        h3 {
+            font-size: 24px;
+            color: var(--accent-green);
+            margin-bottom: 20px;
+            text-shadow: var(--glow-green);
+        }
+
+        .section-intro {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 60px;
+            text-align: center;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: rgba(18, 18, 18, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .problem-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 20px;
+            line-height: 2;
+            text-align: center;
+        }
+
+        .problem-content strong {
+            color: var(--accent-cyan);
+        }
+
+        /* Solution Grid */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: rgba(18, 18, 18, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: var(--glow-cyan);
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Story Section */
+        .story {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.05) 0%, transparent 100%);
+        }
+
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quote {
+            font-size: 22px;
+            font-style: italic;
+            color: var(--accent-green);
+            border-left: 3px solid var(--accent-green);
+            padding-left: 30px;
+            margin: 40px 0;
+            text-shadow: var(--glow-green);
+        }
+
+        /* Pricing Table */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            background: rgba(18, 18, 18, 0.9);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: var(--glow-cyan);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent-green);
+            background: rgba(0, 255, 65, 0.05);
+        }
+
+        .pricing-card.featured:hover {
+            box-shadow: var(--glow-green);
+        }
+
+        .plan-name {
+            font-size: 24px;
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .pricing-card.featured .plan-name {
+            color: var(--accent-green);
+        }
+
+        .price {
+            font-size: 36px;
+            color: var(--text-primary);
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .plan-details {
+            color: var(--text-secondary);
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        /* Features Table */
+        .features-table {
+            max-width: 1000px;
+            margin: 60px auto;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        th {
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        tr:hover {
+            background: rgba(0, 255, 255, 0.05);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent-cyan);
+            text-shadow: var(--glow-cyan);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        /* Glowing particles */
+        .particle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: var(--accent-cyan);
+            box-shadow: var(--glow-cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Terminal block */
+        .terminal {
+            background: #000;
+            border: 1px solid var(--accent-green);
+            padding: 20px;
+            margin: 40px 0;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .terminal-header {
+            color: var(--accent-green);
+            margin-bottom: 15px;
+            text-shadow: var(--glow-green);
+        }
+
+        .terminal-line {
+            color: var(--text-secondary);
+            margin: 5px 0;
+        }
+
+        .terminal-line .prompt {
+            color: var(--accent-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero .tagline {
+                font-size: 18px;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            nav a {
+                margin-left: 15px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-background"></div>
+    <div class="scanline"></div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">/GHOST_LOGIC/</div>
+                <div>
+                    <a href="#solution">Solution</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#about">About</a>
+                    <a href="https://docs.ghostlogic.tech" target="_blank">Docs</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>THE EVIDENCE SURVIVES.</h1>
+                <p class="tagline">
+                    <span>/GHOST_LOGIC/</span> IS AN AI-POWERED FORENSIC MESH THAT CAPTURES AND RECONSTRUCTS
+                    EVERYTHING AN ATTACKER TRIES TO ERASE.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#pricing" class="btn">DEPLOY FREE TOOLKIT</a>
+                    <a href="#pricing" class="btn btn-secondary">VIEW PRICING</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section -->
+        <section class="problem">
+            <div class="container">
+                <h2>ASSUME BREACH. CAPTURE TRUTH.</h2>
+                <div class="problem-content">
+                    <p>
+                        Every security platform promises <strong>prevention</strong>.<br>
+                        None of them promise <strong>proof</strong>.
+                    </p>
+                    <p style="margin-top: 30px;">
+                        When attackers breach your network, they don't just steal data—they delete the evidence.
+                        They scrub logs, corrupt files, and rewrite time itself. Traditional endpoint protection
+                        dies in the first minute of a real intrusion.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section id="solution">
+            <div class="container">
+                <h2>THE SOLUTION</h2>
+                <p class="section-intro">
+                    /GHOST_LOGIC/ assumes breach is inevitable. Instead of trying to stop the attack,
+                    it records the truth while it happens.
+                </p>
+                <div class="solution-grid">
+                    <div class="feature-card">
+                        <h3>PROACTIVE EVIDENCE CAPTURE</h3>
+                        <p>Copies files the instant they're created or modified.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>AI-POWERED DETECTION</h3>
+                        <p>Identifies zero-days in milliseconds.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>MULTI-DESTINATION BACKUP</h3>
+                        <p>Sends evidence to 5 secure locations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>TIMELINE RECONSTRUCTION</h3>
+                        <p>Replay the entire attack, even after logs are wiped.</p>
+                    </div>
+                </div>
+
+                <div class="terminal" style="margin-top: 60px;">
+                    <div class="terminal-header">/// IT'S THE BLACK BOX RECORDER FOR YOUR INFRASTRUCTURE</div>
+                    <div class="terminal-line"><span class="prompt">$</span> ghost_logic --mode=passive --capture=all</div>
+                    <div class="terminal-line">[MESH] Activated. Monitoring 847 endpoints.</div>
+                    <div class="terminal-line">[AI] Context engine online. Sensitivity: adaptive.</div>
+                    <div class="terminal-line">[BACKUP] Evidence streaming to 5 destinations.</div>
+                    <div class="terminal-line" style="color: var(--accent-green);">[READY] The truth is being recorded.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Table -->
+        <section>
+            <div class="container">
+                <h2>FEATURES AT A GLANCE</h2>
+                <div class="features-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>FUNCTION</th>
+                                <th>WHAT IT DOES</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>EVIDENCE PRESERVATION</td>
+                                <td>Captures and stores all file, log, and network changes instantly.</td>
+                            </tr>
+                            <tr>
+                                <td>AI CLASSIFICATION</td>
+                                <td>Uses contextual threat analysis to identify anomalies, not just patterns.</td>
+                            </tr>
+                            <tr>
+                                <td>FORENSIC TIMELINES</td>
+                                <td>Reconstructs exact sequences of attacker actions post-breach.</td>
+                            </tr>
+                            <tr>
+                                <td>MULTI-SITE REDUNDANCY</td>
+                                <td>Evidence streamed simultaneously to multiple secure locations.</td>
+                            </tr>
+                            <tr>
+                                <td>ZERO KERNEL DEPENDENCIES</td>
+                                <td>Runs safely in userspace—no breaking with OS updates.</td>
+                            </tr>
+                            <tr>
+                                <td>CROSS-PLATFORM</td>
+                                <td>Windows, macOS, Linux. Always watching.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story Section -->
+        <section class="story" id="about">
+            <div class="container">
+                <h2>WHY IT EXISTS</h2>
+                <div class="story-content">
+                    <p style="font-size: 18px; line-height: 2;">
+                        /GHOST_LOGIC/ wasn't conceived in a boardroom.<br>
+                        It was built in an Airbnb, by a developer under siege.
+                    </p>
+                    <p style="margin-top: 30px; color: var(--text-secondary); line-height: 2;">
+                        After an APT wiped out his crypto, banks, identity, and devices—every time he rebuilt, it came back.
+                        No antivirus, no forensic service could explain how.
+                    </p>
+                    <p style="margin-top: 20px; color: var(--text-secondary); line-height: 2;">
+                        So he built his own.
+                    </p>
+                    <div class="quote">
+                        "I didn't have a lab, I had a laptop and a nightmare. So I coded until I could prove I wasn't crazy—until
+                        I could show the evidence no one else could find."
+                    </div>
+                    <p style="margin-top: 30px; color: var(--text-secondary); line-height: 2;">
+                        What began as one person's fight to prove what happened has become a system that guarantees
+                        no one has to face that kind of digital erasure again.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing">
+            <div class="container">
+                <h2>PRICING</h2>
+                <p class="section-intro">Transparent. Predictable. No "call for quote."</p>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="plan-name">COMMUNITY</div>
+                        <div class="price">$0</div>
+                        <div class="plan-details">Open-source</div>
+                        <div class="plan-details">Researchers, labs, individuals</div>
+                        <a href="#" class="btn" style="margin-top: 20px; display: inline-block;">GET STARTED</a>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="plan-name">STARTER</div>
+                        <div class="price">$950<span>/quarter</span></div>
+                        <div class="plan-details">Up to 100 endpoints</div>
+                        <div class="plan-details">Small IT teams, boutique DFIR</div>
+                        <a href="#" class="btn" style="margin-top: 20px; display: inline-block;">GET STARTED</a>
+                    </div>
+                    <div class="pricing-card featured">
+                        <div class="plan-name">PROFESSIONAL</div>
+                        <div class="price">$2,250<span>/quarter</span></div>
+                        <div class="plan-details">Up to 500 endpoints</div>
+                        <div class="plan-details">SOCs, MSPs, mid-size firms</div>
+                        <a href="#" class="btn btn-secondary" style="margin-top: 20px; display: inline-block;">GET STARTED</a>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="plan-name">ENTERPRISE</div>
+                        <div class="price">$5,000<span>/quarter</span></div>
+                        <div class="plan-details">Up to 2,000 endpoints</div>
+                        <div class="plan-details">Large-scale organizations</div>
+                        <a href="#" class="btn" style="margin-top: 20px; display: inline-block;">GET STARTED</a>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="plan-name">PRIVATE MESH</div>
+                        <div class="price">CUSTOM</div>
+                        <div class="plan-details">2,000+ endpoints</div>
+                        <div class="plan-details">Dedicated infrastructure, tuned AI models</div>
+                        <a href="#" class="btn" style="margin-top: 20px; display: inline-block;">CONTACT SALES</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partner Program -->
+        <section style="background: rgba(0, 255, 65, 0.02);">
+            <div class="container">
+                <h2>PARTNER PROGRAM</h2>
+                <p class="section-intro">
+                    YOUR BRAND. OUR INFRASTRUCTURE.<br>
+                    For MSPs, IR firms, and consultancies ready to scale.
+                </p>
+                <div class="features-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TIER</th>
+                                <th>DESCRIPTION</th>
+                                <th>PERKS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>RESELLER</td>
+                                <td>Sell /GHOST_LOGIC/ directly to your clients</td>
+                                <td>Up to 40% margin, co-branded materials</td>
+                            </tr>
+                            <tr>
+                                <td>MSP INTEGRATION</td>
+                                <td>Manage multiple tenants under one dashboard</td>
+                                <td>Centralized control, predictable billing</td>
+                            </tr>
+                            <tr>
+                                <td>WHITE-LABEL</td>
+                                <td>Full brand control — your logo, your domain, our tech</td>
+                                <td>SETUP: $2,000 | BASE: $800/quarter</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#" class="btn btn-secondary">APPLY TO BECOME A PARTNER</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section>
+            <div class="container">
+                <h2>THE MISSION</h2>
+                <div class="story-content">
+                    <p style="font-size: 20px; line-height: 2; text-align: center;">
+                        To ensure no evidence dies unseen.<br>
+                        To make truth recoverable—no matter how deep it's buried.<br>
+                        To turn every victim into an investigator.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section style="background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(0, 255, 65, 0.1) 100%); text-align: center;">
+            <div class="container">
+                <h2 style="margin-bottom: 50px;">READY TO CAPTURE THE TRUTH?</h2>
+                <div class="cta-buttons">
+                    <a href="#pricing" class="btn">START FREE</a>
+                    <a href="#" class="btn btn-secondary">CONTACT SALES</a>
+                    <a href="https://docs.ghostlogic.tech" class="btn" target="_blank">READ THE DOCS</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-nav">
+                <a href="https://docs.ghostlogic.tech" target="_blank">Documentation</a>
+                <a href="https://ghostlogic.space" target="_blank">Client Platform</a>
+                <a href="#about">About</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#">Partners</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+            <div class="copyright">
+                © 2025 /GHOST_LOGIC/ — All systems monitored. All ghosts accounted for.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particleCount = 30;
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * window.innerWidth + 'px';
+                    particle.style.top = Math.random() * window.innerHeight + 'px';
+                    particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(particle);
+
+                    // Animate particle
+                    let posY = parseFloat(particle.style.top);
+                    let posX = parseFloat(particle.style.left);
+                    const speed = Math.random() * 0.5 + 0.2;
+                    const drift = (Math.random() - 0.5) * 0.3;
+
+                    function animateParticle() {
+                        posY -= speed;
+                        posX += drift;
+
+                        if (posY < -10) {
+                            posY = window.innerHeight + 10;
+                            posX = Math.random() * window.innerWidth;
+                        }
+
+                        particle.style.top = posY + 'px';
+                        particle.style.left = posX + 'px';
+
+                        requestAnimationFrame(animateParticle);
+                    }
+
+                    animateParticle();
+                }, i * 100);
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            createParticles();
+        });
+
+        // Glitch effect on hero title
+        const heroTitle = document.querySelector('.hero h1');
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                heroTitle.style.textShadow = `
+                    ${Math.random() * 4 - 2}px ${Math.random() * 4 - 2}px 0 #ff00ff,
+                    ${Math.random() * 4 - 2}px ${Math.random() * 4 - 2}px 0 #00ffff
+                `;
+                setTimeout(() => {
+                    heroTitle.style.textShadow = '0 0 10px rgba(0, 255, 255, 0.5)';
+                }, 50);
+            }
+        }, 100);
+    </script>
+</body>
+</html>
