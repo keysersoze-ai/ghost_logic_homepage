@@ -1,0 +1,67 @@
+/GHOST_LOGIC/
+ASSUME BREACH. CAPTURE TRUTH.
+HOMEPAGE
+HERO
+THE EVIDENCE SURVIVES.
+/GHOST_LOGIC/ IS AN AI-POWERED FORENSIC MESH THAT CAPTURES AND RECONSTRUCTS EVERYTHING AN ATTACKER TRIES TO ERASE.
+[DEPLOY FREE TOOLKIT] [VIEW PRICING]
+THE PROBLEM
+Every security platform promises prevention.
+None of them promise proof.
+When attackers breach your network, they don’t just steal data—they delete the evidence. They scrub logs, corrupt files, and rewrite time itself. Traditional endpoint protection dies in the first minute of a real intrusion.
+THE SOLUTION
+/GHOST_LOGIC/ assumes breach is inevitable.
+Instead of trying to stop the attack, it records the truth while it happens.
+Proactive Evidence Capture: copies files the instant they’re created or modified.
+AI-Powered Detection: identifies zero-days in milliseconds.
+Multi-Destination Backup: sends evidence to 5 secure locations.
+Timeline Reconstruction: replay the entire attack, even after logs are wiped.
+It’s the black box recorder for your infrastructure.
+WHY IT EXISTS
+/GHOST_LOGIC/ wasn’t conceived in a boardroom.
+It was built in an Airbnb, by a developer under siege.
+After an APT wiped out his crypto, banks, identity, and devices—every time he rebuilt, it came back.
+No antivirus, no forensic service could explain how.
+So he built his own.
+What began as one person’s fight to prove what happened has become a system that guarantees no one has to face that kind of digital erasure again.
+“I didn’t have a lab, I had a laptop and a nightmare. So I coded until I could prove I wasn’t crazy—until I could show the evidence no one else could find.”
+FEATURES AT A GLANCE
+FUNCTION	WHAT IT DOES
+EVIDENCE PRESERVATION	Captures and stores all file, log, and network changes instantly.
+AI CLASSIFICATION	Uses contextual threat analysis to identify anomalies, not just patterns.
+FORENSIC TIMELINES	Reconstructs exact sequences of attacker actions post-breach.
+MULTI-SITE REDUNDANCY	Evidence streamed simultaneously to multiple secure locations.
+ZERO KERNEL DEPENDENCIES	Runs safely in userspace—no breaking with OS updates.
+CROSS-PLATFORM COMPATIBILITY	Windows, macOS, Linux. Always watching.
+PRICING (QUARTERLY)
+Transparent. Predictable. No “call for quote.”
+PLAN	ENDPOINTS	PRICE / QUARTER	BUILT FOR
+COMMUNITY	Open-source	$0	Researchers, labs, individuals
+STARTER	Up to 100	$950	Small IT teams, boutique DFIR
+PROFESSIONAL	Up to 500	$2,250	SOCs, MSPs, mid-size firms
+ENTERPRISE	Up to 2,000	$5,000	Large-scale organizations
+PRIVATE MESH	2,000+	Custom	Dedicated infrastructure, tuned AI models
+[DEPLOY FREE TOOLKIT] [REQUEST DEMO]
+PARTNER PROGRAM
+YOUR BRAND. OUR INFRASTRUCTURE.
+For MSPs, IR firms, and consultancies ready to scale.
+TIER	DESCRIPTION	PERKS
+RESELLER	Sell /GHOST_LOGIC/ directly to your clients	Up to 40% margin, co-branded materials
+MSP INTEGRATION	Manage multiple tenants under one dashboard	Centralized control, predictable billing
+WHITE-LABEL	Full brand control	Your logo, your domain, our tech
+SETUP: $2,000 BASE: $800/quarter
+[APPLY TO BECOME A PARTNER]
+ABOUT PAGE
+THE STORY BEHIND /GHOST_LOGIC/
+/GHOST_LOGIC/ is more than code. It’s survival in executable form.
+It was written during a live attack that lasted months.
+When every device was compromised and every account emptied, one developer decided to fight back the only way possible—by building something smarter than the attacker.
+From that came the system that now powers /GHOST_LOGIC/—a forensic AI that remembers what the malware wants you to forget.
+It’s built for those who’ve lived through the chaos, the disbelief, and the moment when people think you’ve lost it.
+Because sometimes proving you’re not crazy means proving the impossible really did happen.
+THE MISSION
+To ensure no evidence dies unseen.
+To make truth recoverable—no matter how deep it’s buried.
+To turn every victim into an investigator.
+CTA
+[START FREE] [CONTACT SALES] [READ THE DOCS]

@@ -1,0 +1,40 @@
+DEVELOPER HUB — https://docs.ghostlogic.tech
+(developer docs use lowercase, clean instructional tone)
+ghostlogic api overview
+/ghost_logic/ provides a full api for automated forensic evidence collection, classification, and replay.
+requests are authenticated via api key and scoped per tenant.
+quick start
+1. authenticate
+curl -H "Authorization: Bearer <API_KEY>" https://api.ghostlogic.tech/v1/ping
+2. upload evidence
+curl -X POST -F "file=@/path/to/sample.log" https://api.ghostlogic.tech/v1/upload
+3. get analysis results
+curl https://api.ghostlogic.tech/v1/analysis/<FILE_ID>
+4. reconstruct a timeline
+curl https://api.ghostlogic.tech/v1/timeline?case_id=12345
+endpoints
+endpoint	method	description
+/upload	POST	upload forensic artifacts
+/timeline	GET	reconstruct attack sequences
+/analysis	GET	retrieve ai threat classification
+/events	GET	stream live system events
+/models	PATCH	tune ai sensitivity parameters
+tutorials
+integrate /ghost_logic/ with cloudflare workers
+using /ghost_logic/ with a local dfir toolkit
+deploying /ghost_logic/ for msp client clusters
+exporting verified evidence for legal review
+faq
+q: do i need admin privileges?
+a: no. /ghost_logic/ operates in userspace.
+q: can i host it on my own infrastructure?
+a: yes. use the self-hosted daemon installer.
+q: how does ai classification work?
+a: each event is contextually analyzed based on process behavior, time, and entropy variance.
+changelog
+version 1.3.7 – improved ai context engine, added multi-tenant isolation
+version 1.3.6 – new syslog streaming format
+version 1.3.5 – minor ui fixes
+status
+uptime, latency, and service history for api.
+if you’re here because something’s broken—you already know why.

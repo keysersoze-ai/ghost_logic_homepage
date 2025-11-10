@@ -1,0 +1,51 @@
+CLIENT PLATFORM — https://ghostlogic.space
+LOGIN / SIGNUP
+WELCOME TO YOUR FORENSIC COMMAND CENTER.
+Sign in to access your live mesh, review captured evidence, and rebuild timelines.
+If they’re inside your network, you should already know.
+[LOG IN] [CREATE ACCOUNT]
+DASHBOARD
+Header: /GHOST_LOGIC/ LIVE MESH
+Every node is a witness.
+Monitor file changes, network anomalies, and AI-classified threats in real time.
+Quick View Widgets:
+Active Endpoints
+Evidence Streams
+Recent Alerts
+Storage Utilization
+Last Timeline Replay
+“Data doesn’t lie—attackers do.”
+INVESTIGATIONS
+Reconstruct every incident, frame by frame.
+/GHOST_LOGIC/ automatically correlates evidence across files, processes, and network events to rebuild a complete attack story.
+Actions:
+View AI timeline
+Annotate and export reports
+Generate compliance documentation (SOC2, HIPAA)
+Create verified case archives
+EVIDENCE UPLOAD
+Drop in any log, file, or artifact.
+/GHOST_LOGIC/ hashes, classifies, and encrypts before upload—ensuring integrity, authenticity, and chain of custody.
+Upload Destinations:
+Cloud R2 (default)
+On-Prem or USB
+Syslog Endpoint
+Secure Partner Node
+ANALYTICS & SEARCH
+Header: “THE TRUTH IS IN THE CORRELATIONS.”
+Search by process, hash, timestamp, IP, or anomaly tag.
+Use filters to surface attacker behavior patterns that even SIEMs miss.
+ADMIN PANEL
+Manage endpoints, users, roles, and retention policies
+Configure backup destinations (local, network, cloud)
+Customize AI model parameters and alert sensitivity
+Export forensic logs with tamper-proof hashes
+KNOWLEDGE BASE
+Header: “SHORT ANSWERS. NO JARGON.”
+How to set up multi-destination evidence streaming
+Best practices for isolated deployments
+How to interpret AI classifications
+Restoring evidence from cold storage
+Updating your /GHOST_LOGIC/ daemon safely
+FOOTER
+© 2025 /GHOST_LOGIC/ All systems monitored All ghosts accounted for.
